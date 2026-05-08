@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-accent: #a78bfa;
+  --color-brand-accent-hover: #8b5cf6;
+  --color-brand-dark: #0f172a;
+  --color-brand-darker: #020617;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-darker text-slate-200 antialiased selection:bg-brand-accent/30 selection:text-white font-sans;
+  }
+}
+
+.glass-panel {
+  @apply bg-slate-900/40 backdrop-blur-md border border-slate-800 rounded-2xl;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-200 to-slate-500;
+}
+
+.text-gradient-accent {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-accent to-pink-500;
+}
+
+/* Custom terminal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-darker;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-brand-accent/50;
+}
