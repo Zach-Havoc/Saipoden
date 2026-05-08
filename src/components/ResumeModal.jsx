@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiX, FiDownload } from 'react-icons/fi';
-
+import resumeImage from '../assets/resume.png';
+import resumeFile from '../assets/resume.pdf';
 export default function ResumeModal({ isOpen, onClose }) {
   return (
     <AnimatePresence>
@@ -26,7 +27,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               </h3>
               <div className="flex items-center gap-4">
                 <a
-                  href="/resume.pdf"
+                  href={resumeFile}
                   download="Saipoden_Banto_Resume.pdf"
                   className="flex items-center gap-2 text-sm text-slate-300 hover:text-white bg-slate-800 hover:bg-brand-accent px-4 py-2 rounded-md transition-colors"
                 >
@@ -45,7 +46,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             <div className="overflow-y-auto p-4 flex-grow custom-scrollbar flex justify-center bg-slate-950/50">
               {/* Replace /resume.png with the actual path to your resume image or PDF in the public folder */}
               <img 
-                src="/resume.png" 
+                src={resumeImage} 
                 alt="Saipoden Banto Resume" 
                 className="max-w-full h-auto shadow-2xl rounded-sm object-contain"
                 onError={(e) => {
