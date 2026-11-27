@@ -1,52 +1,75 @@
 import { motion } from 'framer-motion';
 
+const focusAreas = [
+  'Network Architecture',
+  'Linux System Administration',
+  'Cybersecurity Fundamentals',
+  'Full-Stack Development',
+];
+
 export default function About() {
   return (
-    <section id="about" className="py-24 px-6 md:px-12 relative">
-      <div className="max-w-4xl mx-auto">
+    <section
+      id="about"
+      className="py-28 px-6 md:px-12"
+      style={{ borderTop: '1px solid var(--line)' }}
+    >
+      <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
         >
-          <h3 className="text-sm font-mono text-brand-accent tracking-widest mb-4 uppercase">01. About Me</h3>
-          
-          <div className="grid md:grid-cols-5 gap-12 items-start">
-            <div className="md:col-span-3 space-y-6 text-slate-400 text-lg leading-relaxed">
-              <p>
-                Hello! I'm <span className="text-white font-medium">Saipoden</span>, a 3rd-year Bachelor of Science in Information Technology student with a strong focus on Networking Technology and Full-Stack Development.
-              </p>
-              <p>
-                My journey began with a curiosity about how data travels across the globe. Today, I enjoy building and configuring secure, scalable network infrastructures while also developing modern web applications that interface with those systems.
-              </p>
-              <p>
-                Whether I'm configuring VLANs, deploying an Ubuntu server, or writing a React component, my goal is always to create elegant, efficient, and resilient solutions.
-              </p>
+          <div className="grid md:grid-cols-5 gap-14 items-start">
+
+            {/* Text */}
+            <div className="md:col-span-3 space-y-6">
+              <h2 className="font-display text-4xl md:text-5xl font-bold text-ink leading-tight tracking-wide uppercase">
+                Building systems,<br />one layer at a time.
+              </h2>
+
+              <div className="space-y-4 text-ink-2 text-[15px] leading-relaxed">
+                <p>
+                  I'm <strong className="text-ink font-semibold">Saipoden</strong>, a 3rd-year Bachelor of Science in Information Technology student focused on Networking Technology and Full-Stack Development.
+                </p>
+                <p>
+                  My journey began with a curiosity about how data travels across the globe. Today, I build and configure secure, scalable network infrastructures while developing modern web applications.
+                </p>
+                <p>
+                  Whether I'm configuring VLANs, deploying a Linux server, or writing a React component — the goal is always to create elegant, efficient, and resilient solutions.
+                </p>
+              </div>
             </div>
 
-            <div className="md:col-span-2 glass-panel p-6 relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <h4 className="text-white font-medium mb-4">Core Focus Areas</h4>
-              <ul className="space-y-3 font-mono text-sm">
-                <li className="flex items-center gap-3">
-                  <span className="text-brand-accent">▹</span>
-                  <span className="text-slate-300">Network Architecture</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="text-brand-accent">▹</span>
-                  <span className="text-slate-300">Linux System Administration</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="text-brand-accent">▹</span>
-                  <span className="text-slate-300">Cybersecurity Fundamentals</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <span className="text-brand-accent">▹</span>
-                  <span className="text-slate-300">Full-Stack Development</span>
-                </li>
+            {/* Focus panel */}
+            <div
+              className="md:col-span-2 p-6"
+              style={{
+                background: 'var(--bg-surf)',
+                border: '1px solid var(--line)',
+                borderTop: '2px solid var(--accent)',
+              }}
+            >
+              <h3
+                className="text-xs font-semibold uppercase tracking-widest text-ink-3 mb-5 pb-4"
+                style={{ borderBottom: '1px solid var(--line)' }}
+              >
+                Core Focus
+              </h3>
+              <ul className="space-y-2.5">
+                {focusAreas.map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-sm text-ink-2">
+                    <span
+                      className="w-1 h-1 shrink-0"
+                      style={{ backgroundColor: 'var(--accent)' }}
+                    />
+                    {item}
+                  </li>
+                ))}
               </ul>
             </div>
+
           </div>
         </motion.div>
       </div>

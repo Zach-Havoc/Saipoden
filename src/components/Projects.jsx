@@ -7,103 +7,113 @@ const projects = [
     description: 'A scalable RESTful API built with Node.js and Express for a multi-vendor e-commerce platform. Features JWT authentication, Stripe payment integration, and a MongoDB database architecture.',
     tech: ['Node.js', 'Express', 'MongoDB', 'JWT', 'Stripe'],
     github: '#',
-    demo: '#'
+    demo: '#',
   },
   {
     title: 'Enterprise Network Simulation',
     description: 'A comprehensive Packet Tracer topology featuring multi-area OSPF, VLAN routing, and robust access control lists (ACLs) to simulate a modern enterprise environment.',
     tech: ['Packet Tracer', 'Cisco IOS', 'OSPF', 'VLAN'],
     github: '#',
-    demo: '#'
+    demo: '#',
   },
   {
     title: 'Real-time Dashboard UI',
-    description: 'A high-performance React dashboard consuming WebSockets to display live analytics. Built with Tailwind CSS and Framer Motion for complex data visualizations and interactive components.',
+    description: 'A high-performance React dashboard consuming WebSockets to display live analytics. Built with Tailwind CSS and Framer Motion for complex data visualizations.',
     tech: ['React', 'Next.js', 'Tailwind', 'WebSockets'],
     github: '#',
-    demo: '#'
+    demo: '#',
   },
   {
     title: 'Ubuntu Server Infrastructure',
-    description: 'Automated deployment and configuration of a secure Linux server environment. Features Nginx reverse proxy, UFW firewall rules, and containerized application hosting via Docker.',
+    description: 'Automated deployment of a secure Linux server environment with Nginx reverse proxy, UFW firewall rules, and containerized application hosting via Docker.',
     tech: ['Ubuntu', 'Bash', 'Docker', 'Nginx'],
     github: '#',
-    demo: '#'
+    demo: '#',
   },
   {
     title: 'Student Management System',
-    description: 'A full-stack student management application utilizing Laravel MVC architecture, Eloquent ORM relationships, and role-based access control for seamless data operations.',
+    description: 'A full-stack application utilizing Laravel MVC architecture, Eloquent ORM relationships, and role-based access control for seamless data operations.',
     tech: ['PHP', 'Laravel', 'MySQL', 'Tailwind'],
     github: '#',
-    demo: '#'
-  }
+    demo: '#',
+  },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 px-6 md:px-12">
+    <section
+      id="projects"
+      className="py-28 px-6 md:px-12"
+      style={{ background: 'var(--bg-surf)', borderTop: '1px solid var(--line)' }}
+    >
       <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
-        >
-          <h3 className="text-sm font-mono text-brand-accent tracking-widest mb-4 uppercase">02. Selected Work</h3>
-          <h2 className="text-3xl md:text-4xl font-bold text-white">Featured Projects</h2>
-        </motion.div>
 
-        <div className="space-y-24">
-          {projects.map((project, index) => (
-            <motion.div 
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
+        <div className="mb-14">
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-ink tracking-wide uppercase">Work</h2>
+        </div>
+
+        <div className="space-y-4">
+          {projects.map((project, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7 }}
-              className={`relative flex flex-col md:flex-row items-center gap-8 md:gap-12 ${index % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: i * 0.06, ease: [0.23, 1, 0.32, 1] }}
+              className="group"
+              style={{
+                background: 'var(--bg)',
+                border: '1px solid var(--line)',
+                transition: 'border-color 200ms ease',
+              }}
+              onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--accent)'}
+              onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--line)'}
             >
-              {/* Abstract visual representation instead of a standard image */}
-              <div className="w-full md:w-1/2 aspect-video glass-panel flex items-center justify-center relative overflow-hidden group">
-                <div className="absolute inset-0 bg-brand-darker/80 group-hover:bg-transparent transition-colors duration-500 z-10 mix-blend-overlay" />
-                <div className={`absolute w-full h-full bg-gradient-to-br ${index % 2 === 0 ? 'from-brand-accent/20 to-blue-900/40' : 'from-indigo-500/20 to-purple-900/40'} opacity-50`} />
-                <div className="font-mono text-4xl font-black text-white/10 tracking-tighter absolute -right-4 -bottom-4">
-                  0{index + 1}
-                </div>
-                <div className="z-20 p-8 border border-white/5 rounded-lg bg-black/20 backdrop-blur-sm shadow-2xl transform transition-transform duration-700 group-hover:scale-105">
-                   <h4 className="text-xl font-bold text-white/80">{project.title}</h4>
-                </div>
-              </div>
+              <div className="flex flex-col md:flex-row md:items-start gap-6 p-6">
 
-              <div className={`w-full md:w-1/2 flex flex-col ${index % 2 !== 0 ? 'md:items-start text-left' : 'md:items-end md:text-right'}`}>
-                <p className="font-mono text-brand-accent text-sm mb-2">Featured Project</p>
-                <h4 className="text-2xl font-bold text-white mb-6">{project.title}</h4>
-                
-                <div className="glass-panel p-6 z-10 w-full shadow-xl mb-6">
-                  <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+                {/* Content */}
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-base font-semibold text-ink mb-2 tracking-tight">
+                    {project.title}
+                  </h3>
+                  <p className="text-[14px] text-ink-2 leading-relaxed mb-4">
                     {project.description}
                   </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="text-[11px] font-medium text-ink-3 px-2.5 py-1 uppercase tracking-wide"
+                        style={{ background: 'var(--bg-surf)', border: '1px solid var(--line)' }}
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
-                <ul className={`flex flex-wrap gap-4 font-mono text-xs text-slate-400 mb-8 ${index % 2 !== 0 ? 'justify-start' : 'md:justify-end'}`}>
-                  {project.tech.map((tech, i) => (
-                    <li key={i}>{tech}</li>
-                  ))}
-                </ul>
-
-                <div className="flex gap-6 items-center">
-                  <a href={project.github} className="text-slate-400 hover:text-brand-accent transition-colors">
-                    <FiGithub size={22} />
+                {/* Links */}
+                <div className="flex md:flex-col gap-3 md:pt-0.5 shrink-0">
+                  <a
+                    href={project.github}
+                    className="btn-press p-2 text-ink-3 hover:text-fire transition-colors duration-150"
+                    aria-label="GitHub"
+                  >
+                    <FiGithub size={18} strokeWidth={1.5} />
                   </a>
-                  <a href={project.demo} className="text-slate-400 hover:text-brand-accent transition-colors">
-                    <FiExternalLink size={22} />
+                  <a
+                    href={project.demo}
+                    className="btn-press p-2 text-ink-3 hover:text-fire transition-colors duration-150"
+                    aria-label="Live demo"
+                  >
+                    <FiExternalLink size={18} strokeWidth={1.5} />
                   </a>
                 </div>
               </div>
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );

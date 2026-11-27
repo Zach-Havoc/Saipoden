@@ -10,9 +10,9 @@ import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-brand-darker flex flex-col font-sans selection:bg-brand-accent/30 selection:text-white">
+    <div className="min-h-screen bg-page flex flex-col font-sans">
       <Navbar />
-      <main className="flex-grow flex flex-col gap-12 md:gap-24">
+      <main className="flex-grow flex flex-col">
         <Hero />
         <About />
         <Projects />

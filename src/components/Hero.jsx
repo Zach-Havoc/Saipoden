@@ -1,87 +1,141 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiArrowRight, FiTerminal } from 'react-icons/fi';
+import { FiArrowRight } from 'react-icons/fi';
 import ResumeModal from './ResumeModal';
 
 export default function Hero() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
-    <section className="relative min-h-screen flex items-center pt-20 px-6 md:px-12 overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/4 -left-1/4 w-96 h-96 bg-brand-accent/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-1/4 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
+    <section className="relative min-h-screen flex items-center pt-14 px-6 md:px-12 overflow-hidden bg-page">
+      {/* Subtle warm grid */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-60"
+        style={{
+          backgroundImage: `linear-gradient(var(--line) 1px, transparent 1px),
+                            linear-gradient(90deg, var(--line) 1px, transparent 1px)`,
+          backgroundSize: '72px 72px',
+        }}
+      />
+      {/* Fade to bg at bottom */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none"
+        style={{ background: 'linear-gradient(to top, var(--bg), transparent)' }}
+      />
 
-      <div className="w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
-        
-        <motion.div 
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex flex-col gap-6"
+      <div className="w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10 py-20 md:py-0">
+
+        {/* Left — text */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
+          className="flex flex-col gap-7"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-slate-800 bg-slate-900/50 w-max">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-xs text-slate-400 font-mono">System Online</span>
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white leading-tight">
-            Saipoden <br /> Banto.
+          <h1
+            className="font-display text-6xl md:text-8xl font-bold text-ink leading-[0.9] tracking-wide uppercase"
+          >
+            Saipoden<br />Banto.
           </h1>
-          
-          <h2 className="text-xl md:text-2xl text-slate-400 font-light border-l-2 border-brand-accent pl-4">
-            BSIT Student | <span className="text-white">Network & Web Developer</span>
-          </h2>
-          
-          <p className="text-slate-500 max-w-md leading-relaxed text-sm md:text-base">
+
+          <p className="text-xl md:text-2xl text-ink-2 font-light leading-snug max-w-sm">
+            BSIT Student &mdash; Network&nbsp;&amp;&nbsp;Web&nbsp;Developer
+          </p>
+
+          <p className="text-ink-2 max-w-md leading-relaxed text-[15px]">
             Aspiring network engineer passionate about infrastructure, systems, and modern web technologies. Building the bridge between robust backends and elegant interfaces.
           </p>
 
-          <div className="flex flex-wrap gap-4 mt-4">
-            <a href="#projects" className="group flex items-center gap-2 bg-brand-accent hover:bg-brand-accent-hover text-white px-6 py-3 rounded-lg font-medium transition-all">
+          <div className="flex flex-wrap gap-3 pt-1">
+            <a
+              href="#projects"
+              className="btn-press group inline-flex items-center gap-2 bg-fire hover:bg-fire-2 text-white px-7 py-3 text-sm font-semibold tracking-wide uppercase"
+            >
               View Work
-              <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+              <FiArrowRight className="group-hover:translate-x-0.5 transition-transform duration-200" size={14} />
             </a>
-            <button onClick={() => setIsResumeOpen(true)} className="flex items-center gap-2 bg-transparent border border-slate-700 hover:border-slate-500 text-white px-6 py-3 rounded-lg font-medium transition-all">
-              <FiTerminal className="text-slate-400" />
-              Resume
+            <button
+              onClick={() => setIsResumeOpen(true)}
+              className="btn-press inline-flex items-center gap-2 text-sm font-semibold tracking-wide uppercase px-7 py-3 text-ink-2 hover:text-ink transition-colors duration-150"
+              style={{ border: '1px solid var(--line-2)' }}
+            >
+              Résumé
             </button>
           </div>
         </motion.div>
 
+        {/* Right — terminal */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4 }}
-          className="relative hidden md:block"
+          transition={{ duration: 0.9, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
+          className="hidden md:block"
         >
-          <div className="glass-panel p-6 shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500">
-            <div className="flex gap-2 mb-4">
-              <div className="w-3 h-3 rounded-full bg-red-500" />
-              <div className="w-3 h-3 rounded-full bg-yellow-500" />
-              <div className="w-3 h-3 rounded-full bg-green-500" />
+          <div
+            className="shadow-sm"
+            style={{
+              background: 'var(--bg-surf)',
+              border: '1px solid var(--line)',
+              transform: 'rotate(1deg)',
+              transition: 'transform 500ms cubic-bezier(0.23, 1, 0.32, 1)',
+            }}
+            onMouseEnter={e => e.currentTarget.style.transform = 'rotate(0deg)'}
+            onMouseLeave={e => e.currentTarget.style.transform = 'rotate(1deg)'}
+          >
+            {/* Title bar */}
+            <div
+              className="flex items-center justify-between px-4 py-3"
+              style={{ background: 'var(--bg-elev)', borderBottom: '1px solid var(--line)' }}
+            >
+              <div className="flex gap-1.5">
+                <span className="w-3 h-3 bg-red-400" />
+                <span className="w-3 h-3 bg-yellow-400" />
+                <span className="w-3 h-3 bg-green-500" />
+              </div>
+              <span className="text-xs font-mono text-ink-3">bash — 80×24</span>
             </div>
-            <div className="font-mono text-sm text-slate-300 space-y-2">
-              <p><span className="text-brand-accent">user@system</span>:<span className="text-blue-400">~</span>$ whoami</p>
-              <p className="text-slate-100">saipoden_banto --role "Fullstack Developer & Network Engineer"</p>
-              <p><span className="text-brand-accent">user@system</span>:<span className="text-blue-400">~</span>$ ./skills.sh --all</p>
-              <p className="text-slate-100 pl-4 border-l-2 border-slate-700 ml-2 my-1">
-                <span className="text-yellow-400">Frontend:</span> React, Tailwind CSS, JavaScript<br/>
-                <span className="text-green-400">Backend:</span> PHP, Laravel, Node.js, MySQL<br/>
-                <span className="text-blue-400">Network:</span> Cisco IOS, Subnetting, VLANs, TCP/IP<br/>
-                <span className="text-purple-400">DevOps:</span> Docker, Linux Admin, Git
+
+            {/* Terminal body */}
+            <div className="p-6 font-mono text-[13px] leading-relaxed space-y-1.5">
+              <p>
+                <span className="text-fire">❯</span>{' '}
+                <span className="text-ink-2">whoami</span>
               </p>
-              <p><span className="text-brand-accent">user@system</span>:<span className="text-blue-400">~</span>$ systemctl start future</p>
-              <p className="text-slate-500">Initializing web applications... [OK]</p>
-              <p className="text-slate-500">Securing network infrastructure... [OK]</p>
-              <p className="text-slate-500">Ready for new opportunities.</p>
-              <p className="text-brand-accent animate-pulse">_</p>
+              <p className="text-ink pl-4">
+                saipoden_banto{' '}
+                <span className="text-ink-3"># BSIT · 3rd year</span>
+              </p>
+
+              <p className="pt-1">
+                <span className="text-fire">❯</span>{' '}
+                <span className="text-ink-2">cat skills.txt</span>
+              </p>
+              <div className="pl-4 space-y-0.5">
+                <p><span className="text-yellow-600 dark:text-yellow-400">frontend</span><span className="text-ink-3">:</span> <span className="text-ink-2">React, Next.js, Tailwind</span></p>
+                <p><span className="text-green-700 dark:text-green-400">backend </span><span className="text-ink-3">:</span> <span className="text-ink-2">PHP, Laravel, Node.js</span></p>
+                <p><span className="text-fire">network </span><span className="text-ink-3">:</span> <span className="text-ink-2">Cisco IOS, VLANs, TCP/IP</span></p>
+                <p><span className="text-ink-3">devops  </span><span className="text-ink-3">:</span> <span className="text-ink-2">Docker, Linux, Git</span></p>
+              </div>
+
+              <p className="pt-1">
+                <span className="text-fire">❯</span>{' '}
+                <span className="text-ink-2">systemctl start career</span>
+              </p>
+              <p className="pl-4 text-ink-3">
+                Listening on port <span className="text-fire">3000</span>...{' '}
+                <span className="text-green-700 dark:text-green-400">[OK]</span>
+              </p>
+              <p className="pl-4 text-ink-3">
+                Open to opportunities{' '}
+                <span className="text-green-700 dark:text-green-400">[OK]</span>
+              </p>
+              <p className="pt-1 text-fire animate-pulse">█</p>
             </div>
           </div>
         </motion.div>
 
       </div>
-      
+
       <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </section>
   );

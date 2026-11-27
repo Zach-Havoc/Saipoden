@@ -1,46 +1,112 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* ── Semantic color tokens ── */
+:root {
+  --bg:           #FAF9F6;
+  --bg-surf:      #F2EDE7;
+  --bg-elev:      #E8E2DA;
+  --text:         #1A1A17;
+  --text-2:       #5E5E56;
+  --text-3:       #9C9C92;
+  --line:         #E2DDD6;
+  --line-2:       #CECCBF;
+  --accent:       #C95F22;
+  --accent-2:     #A84D1A;
+  --accent-muted: rgba(201, 95, 34, 0.1);
+  --ease-expo:    cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dark {
+  --bg:           #0D0D0B;
+  --bg-surf:      #161613;
+  --bg-elev:      #1F1F1B;
+  --text:         #F4F2ED;
+  --text-2:       #999990;
+  --text-3:       #4A4A44;
+  --line:         #252521;
+  --line-2:       #302E28;
+  --accent:       #F07A32;
+  --accent-2:     #DE6922;
+  --accent-muted: rgba(240, 122, 50, 0.1);
+}
+
+/* ── Tailwind theme extensions ── */
 @theme {
-  --color-brand-accent: #a78bfa;
-  --color-brand-accent-hover: #8b5cf6;
-  --color-brand-dark: #0f172a;
-  --color-brand-darker: #020617;
+  --font-sans:    'Roboto', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+  --font-display: 'Oswald', system-ui, sans-serif;
 }
 
+@theme inline {
+  --color-page:    var(--bg);
+  --color-surf:    var(--bg-surf);
+  --color-elev:    var(--bg-elev);
+  --color-ink:     var(--text);
+  --color-ink-2:   var(--text-2);
+  --color-ink-3:   var(--text-3);
+  --color-rule:    var(--line);
+  --color-rule-2:  var(--line-2);
+  --color-fire:    var(--accent);
+  --color-fire-2:  var(--accent-2);
+  --color-fire-bg: var(--accent-muted);
+}
+
+/* ── Base ── */
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
+
   body {
-    @apply bg-brand-darker text-slate-200 antialiased selection:bg-brand-accent/30 selection:text-white font-sans;
+    @apply bg-page text-ink antialiased font-sans;
+    font-feature-settings: "ss01", "cv08";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--accent-muted);
+    color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
-.glass-panel {
-  @apply bg-slate-900/40 backdrop-blur-md border border-slate-800 rounded-2xl;
+/* ── Components ── */
+.panel {
+  background-color: var(--bg-surf);
+  border: 1px solid var(--line);
 }
 
-.text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-200 to-slate-500;
+/* ── Nav link underline (Emil slide-in) ── */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after { transform: scaleX(1); }
 }
 
-.text-gradient-accent {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-accent to-pink-500;
+/* ── Button press feedback (Emil) ── */
+.btn-press {
+  transition: transform 160ms var(--ease-expo), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
+.btn-press:active { transform: scale(0.97); }
 
-/* Custom terminal scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-brand-darker;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-slate-800 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-brand-accent/50;
-}
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line-2); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
