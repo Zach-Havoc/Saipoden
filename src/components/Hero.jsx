@@ -3,138 +3,138 @@ import { motion } from 'framer-motion';
 import { FiArrowRight } from 'react-icons/fi';
 import ResumeModal from './ResumeModal';
 
+const skills = [
+  'React', 'Next.js', 'Tailwind CSS', 'PHP', 'Laravel', 'Node.js',
+  'Cisco IOS', 'VLANs', 'TCP/IP', 'Subnetting', 'Docker', 'Linux',
+  'Git', 'Network Security', 'Python', 'MySQL', 'TypeScript',
+];
+
+const tickerItems = [...skills, ...skills];
+
 export default function Hero() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
-    <section className="relative min-h-screen flex items-center pt-14 px-6 md:px-12 overflow-hidden bg-page">
-      {/* Subtle warm grid */}
+    <section className="relative min-h-screen flex flex-col pt-14 overflow-hidden bg-page">
+
+      {/* Grid background */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-60"
+        className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage: `linear-gradient(var(--line) 1px, transparent 1px),
                             linear-gradient(90deg, var(--line) 1px, transparent 1px)`,
           backgroundSize: '72px 72px',
+          opacity: 0.55,
         }}
       />
-      {/* Fade to bg at bottom */}
+
+      {/* Bottom fade */}
       <div
-        className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none"
+        className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none z-10"
         style={{ background: 'linear-gradient(to top, var(--bg), transparent)' }}
       />
 
-      <div className="w-full max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10 py-20 md:py-0">
+      {/* Main content */}
+      <div className="relative z-20 flex-1 flex flex-col justify-center px-6 md:px-12 max-w-7xl mx-auto w-full py-24">
 
-        {/* Left — text */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
+        {/* Display name */}
+        <motion.h1
+          initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
-          className="flex flex-col gap-7"
+          transition={{ duration: 0.85, ease: [0.23, 1, 0.32, 1] }}
+          className="font-display font-bold text-ink uppercase leading-[0.88] tracking-wide"
+          style={{ fontSize: 'clamp(4rem, 11.5vw, 11rem)' }}
         >
-          <h1
-            className="font-display text-6xl md:text-8xl font-bold text-ink leading-[0.9] tracking-wide uppercase"
-          >
-            Saipoden<br />Banto.
-          </h1>
+          Saipoden<br />Banto.
+        </motion.h1>
 
-          <p className="text-xl md:text-2xl text-ink-2 font-light leading-snug max-w-sm">
-            BSIT Student &mdash; Network&nbsp;&amp;&nbsp;Web&nbsp;Developer
-          </p>
+        {/* Ruled divider */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.65, delay: 0.42, ease: [0.23, 1, 0.32, 1] }}
+          className="mt-10 mb-10 origin-left"
+          style={{ height: '1px', background: 'var(--line-2)' }}
+        />
 
-          <p className="text-ink-2 max-w-md leading-relaxed text-[15px]">
-            Aspiring network engineer passionate about infrastructure, systems, and modern web technologies. Building the bridge between robust backends and elegant interfaces.
-          </p>
+        {/* Metadata row */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.58, ease: [0.23, 1, 0.32, 1] }}
+          className="grid md:grid-cols-3 gap-8 md:gap-16 items-start"
+        >
+          {/* Subtitle */}
+          <div>
+            <p
+              className="font-display font-semibold text-ink uppercase tracking-wide leading-snug"
+              style={{ fontSize: 'clamp(1rem, 1.5vw, 1.25rem)' }}
+            >
+              BSIT Student<br />Network &amp; Web Developer
+            </p>
+          </div>
 
-          <div className="flex flex-wrap gap-3 pt-1">
+          {/* Description */}
+          <div>
+            <p className="text-ink-2 text-[14px] leading-relaxed max-w-sm">
+              Aspiring network engineer passionate about infrastructure, systems, and modern web technologies. Building the bridge between robust backends and elegant interfaces.
+            </p>
+          </div>
+
+          {/* CTAs */}
+          <div className="flex flex-wrap md:flex-col gap-3 md:items-start">
             <a
               href="#projects"
               className="btn-press group inline-flex items-center gap-2 bg-fire hover:bg-fire-2 text-white px-7 py-3 text-sm font-semibold tracking-wide uppercase"
             >
               View Work
-              <FiArrowRight className="group-hover:translate-x-0.5 transition-transform duration-200" size={14} />
+              <FiArrowRight
+                className="group-hover:translate-x-0.5 transition-transform duration-200"
+                size={14}
+              />
             </a>
             <button
               onClick={() => setIsResumeOpen(true)}
-              className="btn-press inline-flex items-center gap-2 text-sm font-semibold tracking-wide uppercase px-7 py-3 text-ink-2 hover:text-ink transition-colors duration-150"
+              className="btn-press inline-flex items-center text-sm font-semibold tracking-wide uppercase px-7 py-3 text-ink-2 hover:text-ink transition-colors duration-150"
               style={{ border: '1px solid var(--line-2)' }}
             >
               Résumé
             </button>
           </div>
         </motion.div>
-
-        {/* Right — terminal */}
-        <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
-          className="hidden md:block"
-        >
-          <div
-            className="shadow-sm"
-            style={{
-              background: 'var(--bg-surf)',
-              border: '1px solid var(--line)',
-              transform: 'rotate(1deg)',
-              transition: 'transform 500ms cubic-bezier(0.23, 1, 0.32, 1)',
-            }}
-            onMouseEnter={e => e.currentTarget.style.transform = 'rotate(0deg)'}
-            onMouseLeave={e => e.currentTarget.style.transform = 'rotate(1deg)'}
-          >
-            {/* Title bar */}
-            <div
-              className="flex items-center justify-between px-4 py-3"
-              style={{ background: 'var(--bg-elev)', borderBottom: '1px solid var(--line)' }}
-            >
-              <div className="flex gap-1.5">
-                <span className="w-3 h-3 bg-red-400" />
-                <span className="w-3 h-3 bg-yellow-400" />
-                <span className="w-3 h-3 bg-green-500" />
-              </div>
-              <span className="text-xs font-mono text-ink-3">bash — 80×24</span>
-            </div>
-
-            {/* Terminal body */}
-            <div className="p-6 font-mono text-[13px] leading-relaxed space-y-1.5">
-              <p>
-                <span className="text-fire">❯</span>{' '}
-                <span className="text-ink-2">whoami</span>
-              </p>
-              <p className="text-ink pl-4">
-                saipoden_banto{' '}
-                <span className="text-ink-3"># BSIT · 3rd year</span>
-              </p>
-
-              <p className="pt-1">
-                <span className="text-fire">❯</span>{' '}
-                <span className="text-ink-2">cat skills.txt</span>
-              </p>
-              <div className="pl-4 space-y-0.5">
-                <p><span className="text-yellow-600 dark:text-yellow-400">frontend</span><span className="text-ink-3">:</span> <span className="text-ink-2">React, Next.js, Tailwind</span></p>
-                <p><span className="text-green-700 dark:text-green-400">backend </span><span className="text-ink-3">:</span> <span className="text-ink-2">PHP, Laravel, Node.js</span></p>
-                <p><span className="text-fire">network </span><span className="text-ink-3">:</span> <span className="text-ink-2">Cisco IOS, VLANs, TCP/IP</span></p>
-                <p><span className="text-ink-3">devops  </span><span className="text-ink-3">:</span> <span className="text-ink-2">Docker, Linux, Git</span></p>
-              </div>
-
-              <p className="pt-1">
-                <span className="text-fire">❯</span>{' '}
-                <span className="text-ink-2">systemctl start career</span>
-              </p>
-              <p className="pl-4 text-ink-3">
-                Listening on port <span className="text-fire">3000</span>...{' '}
-                <span className="text-green-700 dark:text-green-400">[OK]</span>
-              </p>
-              <p className="pl-4 text-ink-3">
-                Open to opportunities{' '}
-                <span className="text-green-700 dark:text-green-400">[OK]</span>
-              </p>
-              <p className="pt-1 text-fire animate-pulse">█</p>
-            </div>
-          </div>
-        </motion.div>
-
       </div>
+
+      {/* Skills ticker */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.95 }}
+        className="relative z-20 overflow-hidden shrink-0"
+        style={{ borderTop: '1px solid var(--line)' }}
+      >
+        <div
+          className="flex py-3.5 w-max"
+          style={{ animation: 'hero-ticker 32s linear infinite' }}
+        >
+          {tickerItems.map((skill, i) => (
+            <span
+              key={i}
+              className="inline-flex items-center gap-5 px-5 text-[11px] font-semibold uppercase tracking-widest text-ink-3 whitespace-nowrap select-none"
+            >
+              {skill}
+              <span style={{ color: 'var(--accent)', fontSize: '10px' }}>◆</span>
+            </span>
+          ))}
+        </div>
+      </motion.div>
+
+      <style>{`
+        @keyframes hero-ticker {
+          from { transform: translateX(0); }
+          to   { transform: translateX(-50%); }
+        }
+        .hero-ticker-wrap:hover > div { animation-play-state: paused; }
+      `}</style>
 
       <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </section>

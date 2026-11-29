@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
 
 const focusAreas = [
-  'Network Architecture',
-  'Linux System Administration',
-  'Cybersecurity Fundamentals',
-  'Full-Stack Development',
+  'Network Architecture & Routing',
+  'Linux & Windows Administration',
+  'Full-Stack Web Development',
+  'Security & Troubleshooting',
 ];
 
 export default function About() {
@@ -31,13 +31,13 @@ export default function About() {
 
               <div className="space-y-4 text-ink-2 text-[15px] leading-relaxed">
                 <p>
-                  I'm <strong className="text-ink font-semibold">Saipoden</strong>, a 3rd-year Bachelor of Science in Information Technology student focused on Networking Technology and Full-Stack Development.
+                  I'm <strong className="text-ink font-semibold">Saipoden</strong>, a fourth-year Bachelor of Science in Information Technology student majoring in Network Technology at Batangas State University, and a PhilNITS IT Passport Examination passer.
                 </p>
                 <p>
-                  My journey began with a curiosity about how data travels across the globe. Today, I build and configure secure, scalable network infrastructures while developing modern web applications.
+                  My experience spans network configuration and troubleshooting, Linux and Windows environments, network analysis, and full-stack application development. I led SportAxis — a production web and mobile platform built to support live intramural game operations.
                 </p>
                 <p>
-                  Whether I'm configuring VLANs, deploying a Linux server, or writing a React component — the goal is always to create elegant, efficient, and resilient solutions.
+                  Whether I'm configuring VLANs, administering a Linux server, or shipping a React application — the goal is always to build systems that are reliable, secure, and maintainable.
                 </p>
               </div>
             </div>

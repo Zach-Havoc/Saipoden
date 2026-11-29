@@ -1,83 +1,118 @@
 import { motion } from 'framer-motion';
-import { FiMail, FiGithub, FiLinkedin } from 'react-icons/fi';
+import { FiMail, FiGithub, FiLinkedin, FiArrowRight } from 'react-icons/fi';
+
+const meta = [
+  { value: 'Open to work',   accent: true  },
+  { value: 'Information Technology'         },
+  { value: 'Net & Web Dev'                  },
+  { value: 'Philippines'                    },
+];
 
 export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-32 px-6 md:px-12"
-      style={{ background: 'var(--bg)', borderTop: '1px solid var(--line)' }}
+      style={{ background: 'var(--bg-surf)', borderTop: '1px solid var(--line)' }}
     >
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
+
+        {/* Display heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
+          className="font-display font-bold text-ink uppercase leading-[0.88] tracking-wide pt-20 pb-10"
+          style={{ fontSize: 'clamp(3.2rem, 8.5vw, 8rem)' }}
         >
-          <div className="flex flex-col md:flex-row md:items-end gap-14">
+          Let's work<br />together.
+        </motion.h2>
 
-            {/* Main CTA */}
-            <div className="flex-1">
-              <h2 className="font-display text-4xl md:text-6xl font-bold text-ink leading-tight tracking-wide uppercase mb-6">
-                Let's work<br />together.
-              </h2>
-              <p className="text-[15px] text-ink-2 max-w-md leading-relaxed mb-10">
-                Whether you have a project idea, an opportunity, or just want to say hi — I'll get back to you. Currently open to new roles and collaborations.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="mailto:saipoden@example.com"
-                  className="btn-press inline-flex items-center gap-2 bg-fire hover:bg-fire-2 text-white px-8 py-3.5 text-sm font-semibold tracking-wide uppercase"
-                >
-                  <FiMail size={15} strokeWidth={2} />
-                  Say Hello
-                </a>
-
-                <div className="flex gap-2">
-                  <a
-                    href="#"
-                    className="btn-press p-3 text-ink-3 hover:text-fire transition-colors duration-150"
-                    style={{ border: '1px solid var(--line)' }}
-                    aria-label="GitHub"
-                  >
-                    <FiGithub size={18} strokeWidth={1.5} />
-                  </a>
-                  <a
-                    href="#"
-                    className="btn-press p-3 text-ink-3 hover:text-fire transition-colors duration-150"
-                    style={{ border: '1px solid var(--line)' }}
-                    aria-label="LinkedIn"
-                  >
-                    <FiLinkedin size={18} strokeWidth={1.5} />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Meta column */}
+        {/* Metadata strip */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.23, 1, 0.32, 1] }}
+          className="flex overflow-x-auto"
+          style={{ borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}
+        >
+          {meta.map(({ value, accent }, i) => (
             <div
-              className="hidden md:block shrink-0 w-52 p-5 self-stretch"
-              style={{ background: 'var(--bg-surf)', border: '1px solid var(--line)', borderTop: '2px solid var(--accent)' }}
+              key={i}
+              className="flex-1 min-w-max px-6 md:px-8 py-4 flex items-center"
+              style={{
+                borderRight: i < meta.length - 1 ? '1px solid var(--line)' : 'none',
+              }}
             >
-              <dl className="space-y-4">
-                {[
-                  ['Status',   'Open to work'],
-                  ['Role',     'BSIT Student'],
-                  ['Focus',    'Net & Web Dev'],
-                  ['Location', 'Philippines'],
-                ].map(([label, value]) => (
-                  <div key={label}>
-                    <dt className="text-[10px] font-semibold uppercase tracking-widest text-ink-3 mb-0.5">{label}</dt>
-                    <dd className="text-sm text-ink-2">{value}</dd>
-                  </div>
-                ))}
-              </dl>
+              {accent && (
+                <span
+                  className="w-1.5 h-1.5 shrink-0 mr-2.5"
+                  style={{ background: 'var(--accent)' }}
+                />
+              )}
+              <span
+                className="text-sm font-medium whitespace-nowrap"
+                style={{ color: accent ? 'var(--accent)' : 'var(--text-2)' }}
+              >
+                {value}
+              </span>
             </div>
+          ))}
+        </motion.div>
 
+        {/* Action row */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.7, delay: 0.25, ease: [0.23, 1, 0.32, 1] }}
+          className="flex flex-col md:flex-row md:items-start md:justify-between gap-10 py-14"
+        >
+          {/* Description */}
+          <p className="text-[15px] text-ink-2 leading-relaxed max-w-sm">
+            Whether you have a project idea, an opportunity, or just want to say hi — I'll get back to you. Currently open to new roles and collaborations.
+          </p>
+
+          {/* CTAs */}
+          <div className="flex flex-col sm:flex-row md:flex-col gap-3 md:items-end shrink-0">
+            <a
+              href="mailto:saipodenbanto403@gmail.com"
+              className="btn-press group inline-flex items-center gap-2 bg-fire hover:bg-fire-2 text-white px-8 py-4 text-sm font-semibold tracking-wide uppercase"
+            >
+              <FiMail size={14} strokeWidth={2} />
+              Say Hello
+              <FiArrowRight
+                className="group-hover:translate-x-0.5 transition-transform duration-200"
+                size={13}
+              />
+            </a>
+
+            <div className="flex gap-2">
+              <a
+                href="https://github.com/Zach-Havoc"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-press inline-flex items-center gap-2 px-5 py-4 text-xs font-semibold uppercase tracking-wide text-ink-2 hover:text-ink hover:bg-elev transition-colors duration-150"
+                style={{ border: '1px solid var(--line-2)' }}
+              >
+                <FiGithub size={14} strokeWidth={1.75} />
+                GitHub
+              </a>
+              <a
+                href="https://linkedin.com/in/saipoden-banto"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-press inline-flex items-center gap-2 px-5 py-4 text-xs font-semibold uppercase tracking-wide text-ink-2 hover:text-ink hover:bg-elev transition-colors duration-150"
+                style={{ border: '1px solid var(--line-2)' }}
+              >
+                <FiLinkedin size={14} strokeWidth={1.75} />
+                LinkedIn
+              </a>
+            </div>
           </div>
         </motion.div>
+
       </div>
     </section>
   );

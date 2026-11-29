@@ -3,37 +3,34 @@ import { FiGithub, FiExternalLink } from 'react-icons/fi';
 
 const projects = [
   {
-    title: 'E-Commerce Platform API',
-    description: 'A scalable RESTful API built with Node.js and Express for a multi-vendor e-commerce platform. Features JWT authentication, Stripe payment integration, and a MongoDB database architecture.',
-    tech: ['Node.js', 'Express', 'MongoDB', 'JWT', 'Stripe'],
+    title: 'SportAxis — Sports Office Management Platform',
+    label: 'Capstone · Production',
+    description: 'Led a three-member team to build and deploy a production platform used by committee scorers to manage live intramural games. Full stack: Laravel REST API, React web frontend, Expo React Native mobile app, and TiDB/MySQL. Features live scoring, real-time WebSockets, elimination brackets, athlete eligibility, and GitHub Actions CI/CD to a Hostinger VPS.',
+    tech: ['Laravel', 'React', 'React Native', 'TiDB', 'MySQL', 'WebSockets', 'Docker', 'GitHub Actions'],
+    github: 'https://github.com/Zach-Havoc',
+    demo: 'https://sportaxis-bsuarasof.com',
+  },
+  {
+    title: 'Barangay Facility & Equipment Reservation System',
+    label: 'Web Application',
+    description: 'A reservation platform where verified residents can check availability and request barangay facilities and equipment, including courts, halls, chairs, and tents. Provides request tracking from approval through pickup and return, reducing the need for residents to visit the barangay hall.',
+    tech: ['PHP', 'Laravel', 'MySQL', 'Tailwind CSS'],
     github: '#',
     demo: '#',
   },
   {
-    title: 'Enterprise Network Simulation',
-    description: 'A comprehensive Packet Tracer topology featuring multi-area OSPF, VLAN routing, and robust access control lists (ACLs) to simulate a modern enterprise environment.',
-    tech: ['Packet Tracer', 'Cisco IOS', 'OSPF', 'VLAN'],
+    title: 'NasShop — E-Commerce Web Application',
+    label: 'Web Application',
+    description: 'Developed product listings, shopping cart, and order management features with relational database integration for product and transaction records.',
+    tech: ['PHP', 'Laravel', 'MySQL', 'JavaScript'],
     github: '#',
     demo: '#',
   },
   {
-    title: 'Real-time Dashboard UI',
-    description: 'A high-performance React dashboard consuming WebSockets to display live analytics. Built with Tailwind CSS and Framer Motion for complex data visualizations.',
-    tech: ['React', 'Next.js', 'Tailwind', 'WebSockets'],
-    github: '#',
-    demo: '#',
-  },
-  {
-    title: 'Ubuntu Server Infrastructure',
-    description: 'Automated deployment of a secure Linux server environment with Nginx reverse proxy, UFW firewall rules, and containerized application hosting via Docker.',
-    tech: ['Ubuntu', 'Bash', 'Docker', 'Nginx'],
-    github: '#',
-    demo: '#',
-  },
-  {
-    title: 'Student Management System',
-    description: 'A full-stack application utilizing Laravel MVC architecture, Eloquent ORM relationships, and role-based access control for seamless data operations.',
-    tech: ['PHP', 'Laravel', 'MySQL', 'Tailwind'],
+    title: 'PassGuard — Password Strength Checker',
+    label: 'Tool',
+    description: 'A tool that evaluates password strength using length, character diversity, and commonly used patterns to encourage stronger credential practices.',
+    tech: ['JavaScript', 'HTML', 'CSS'],
     github: '#',
     demo: '#',
   },
@@ -73,6 +70,14 @@ export default function Projects() {
 
                 {/* Content */}
                 <div className="flex-1 min-w-0">
+                  {project.label && (
+                    <span
+                      className="inline-block text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 mb-2"
+                      style={{ color: 'var(--accent)', background: 'var(--accent-muted)', border: '1px solid var(--accent)' }}
+                    >
+                      {project.label}
+                    </span>
+                  )}
                   <h3 className="text-base font-semibold text-ink mb-2 tracking-tight">
                     {project.title}
                   </h3>

@@ -7,10 +7,11 @@ const themes = ['system', 'light', 'dark'];
 const themeIcons = { light: FiSun, dark: FiMoon, system: FiMonitor };
 
 const navLinks = [
-  { href: '#about',    label: 'About' },
-  { href: '#projects', label: 'Work' },
-  { href: '#skills',   label: 'Stack' },
-  { href: '#labs',     label: 'Lab' },
+  { href: '#about',           label: 'About' },
+  { href: '#projects',        label: 'Work' },
+  { href: '#skills',          label: 'Stack' },
+  { href: '#certifications',  label: 'Certs' },
+  { href: '#labs',            label: 'Lab' },
 ];
 
 export default function Navbar() {

@@ -2,20 +2,20 @@ import { motion } from 'framer-motion';
 
 const skillsData = [
   {
-    category: 'Frontend',
-    items: ['React', 'Next.js', 'Tailwind CSS', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3'],
-  },
-  {
-    category: 'Backend & DB',
-    items: ['Node.js', 'Express', 'PHP', 'Laravel', 'MySQL', 'MongoDB', 'REST APIs'],
-  },
-  {
     category: 'Networking',
-    items: ['TCP/IP', 'Subnetting', 'VLAN & Routing', 'Packet Tracer', 'Wireshark', 'Firewalls'],
+    items: ['TCP/IP', 'Subnetting', 'VLANs', 'OSPF', 'EIGRP', 'DHCP', 'NAT', 'Cisco Packet Tracer'],
   },
   {
-    category: 'DevOps',
-    items: ['Docker', 'Linux (Ubuntu/Kali)', 'Git', 'GitHub Actions', 'AWS Basics', 'Nginx'],
+    category: 'Development',
+    items: ['PHP', 'JavaScript', 'Python', 'Java', 'C++', 'React', 'Laravel', 'React Native', 'HTML/CSS'],
+  },
+  {
+    category: 'Systems & Security',
+    items: ['Ubuntu Linux', 'Kali Linux', 'Windows Server', 'VirtualBox', 'Wireshark', 'Nmap', 'Burp Suite'],
+  },
+  {
+    category: 'Tools & Databases',
+    items: ['MySQL', 'TiDB', 'Git', 'GitHub Actions', 'Docker', 'Hostinger VPS', 'VS Code'],
   },
 ];
 
