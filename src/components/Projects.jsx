@@ -6,7 +6,7 @@ const projects = [
     title: 'SportAxis — Sports Office Management Platform',
     label: 'Capstone · Production',
     description: 'Led a three-member team to build and deploy a production platform used by committee scorers to manage live intramural games. Full stack: Laravel REST API, React web frontend, Expo React Native mobile app, and TiDB/MySQL. Features live scoring, real-time WebSockets, elimination brackets, athlete eligibility, and GitHub Actions CI/CD to a Hostinger VPS.',
-    tech: ['Laravel', 'React', 'React Native', 'TiDB', 'MySQL', 'WebSockets', 'Docker', 'GitHub Actions'],
+    tech: ['Laravel', 'React', 'React Native', 'TiDB', 'OCR', 'MySQL', 'WebSockets', 'Docker', 'GitHub Actions'],
     github: 'https://github.com/Zach-Havoc',
     demo: 'https://sportaxis-bsuarasof.com',
   },
@@ -16,7 +16,7 @@ const projects = [
     description: 'A reservation platform where verified residents can check availability and request barangay facilities and equipment, including courts, halls, chairs, and tents. Provides request tracking from approval through pickup and return, reducing the need for residents to visit the barangay hall.',
     tech: ['PHP', 'Laravel', 'MySQL', 'Tailwind CSS'],
     github: '#',
-    demo: '#',
+    demo: 'https://barangay-reparo-nasugbu.page.gd/',
   },
   {
     title: 'NasShop — E-Commerce Web Application',

@@ -71,7 +71,7 @@ export default function Contact() {
         >
           {/* Description */}
           <p className="text-[15px] text-ink-2 leading-relaxed max-w-sm">
-            Whether you have a project idea, an opportunity, or just want to say hi — I'll get back to you. Currently open to new roles and collaborations.
+            I'm open to entry-level IT opportunities, technical roles, and development projects. If you have something in mind or think my skills could be useful to your team, feel free to reach out.
           </p>
 
           {/* CTAs */}

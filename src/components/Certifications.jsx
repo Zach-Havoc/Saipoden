@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiDownload } from 'react-icons/fi';
+import { FiDownload, FiCheckCircle } from 'react-icons/fi';
 import CertModal from './CertModal';
 
 import thumbItsNetworking    from '../assets/certifications/cert-its-networking.jpg';
@@ -34,10 +34,11 @@ const certifications = [
     title: 'PhilNITS IT Passport (IP) Examination',
     issuer: 'Philippine National IT Standards Foundation',
     category: 'IT Foundations',
-    date: 'Oct 2026',
+    date: 'Nov 2026',
     file: null,
     thumb: null,
     filename: null,
+    verify: null, // paste PhilNITS verification URL here
   },
   {
     title: 'IT Specialist: Networking',
@@ -47,6 +48,7 @@ const certifications = [
     file: `${base}certifications/its-networking.pdf`,
     thumb: thumbItsNetworking,
     filename: 'Saipoden_Banto_ITS_Networking.pdf',
+    verify: 'https://www.credly.com/badges/953c4b77-c3c1-412e-a00d-7a02c5581ba9/public_url', // paste Certiport verification URL here
   },
   {
     title: 'CCNA: Enterprise Networking, Security & Automation',
@@ -56,6 +58,7 @@ const certifications = [
     file: `${base}certifications/ccna-enterprise-networking.pdf`,
     thumb: thumbCcnaEnsa,
     filename: 'Saipoden_Banto_CCNA_ENSA.pdf',
+    verify: 'https://www.credly.com/badges/8562380a-5e27-4f43-be14-7977e7635bf5/public_url', // paste Cisco verification URL here
   },
   {
     title: 'IT Specialist: Device Configuration & Management',
@@ -65,6 +68,7 @@ const certifications = [
     file: `${base}certifications/its-device-configuration.pdf`,
     thumb: thumbItsDeviceConfig,
     filename: 'Saipoden_Banto_ITS_Device_Config.pdf',
+    verify: 'https://www.credly.com/badges/3435514e-cbf1-4197-902b-22f573cc1846/public_url', // paste Certiport verification URL here
   },
   {
     title: 'CCNA: Switching, Routing & Wireless Essentials',
@@ -74,6 +78,7 @@ const certifications = [
     file: `${base}certifications/ccna-switching-routing-wireless.pdf`,
     thumb: thumbCcnaSrwe,
     filename: 'Saipoden_Banto_CCNA_SRWE.pdf',
+    verify: 'https://www.credly.com/badges/4ab2e1e9-5631-4654-b146-2dd1ffbec246/public_url', // paste Cisco verification URL here
   },
   {
     title: 'Data Analytics Essentials',
@@ -83,6 +88,7 @@ const certifications = [
     file: `${base}certifications/data-analytics-essentials.pdf`,
     thumb: thumbDataAnalytics,
     filename: 'Saipoden_Banto_Data_Analytics_Essentials.pdf',
+    verify: 'https://www.credly.com/badges/8debe980-20fd-4d56-801e-44d04840d90b/public_url', // paste Cisco verification URL here
   },
   {
     title: 'Microsoft Office Specialist: Excel 2016',
@@ -92,6 +98,7 @@ const certifications = [
     file: `${base}certifications/mos-excel-2016.pdf`,
     thumb: thumbMosExcel,
     filename: 'Saipoden_Banto_MOS_Excel_2016.pdf',
+    verify: 'https://www.credly.com/badges/14b23051-d783-4711-bf16-01fa358fe59d/public_url', // paste Certiport verification URL here
   },
 ];
 
@@ -183,14 +190,31 @@ export default function Certifications() {
                   <p className="text-[11px] text-ink-3 mt-1 leading-snug">{cert.issuer}</p>
                 </div>
 
-                <button
-                  onClick={(e) => { e.stopPropagation(); forceDl(cert.file, cert.filename); }}
-                  title="Download PDF"
-                  className="btn-press shrink-0 p-2 text-ink-3 hover:text-white hover:bg-fire transition-colors duration-150 mt-0.5"
-                  style={{ border: '1px solid var(--line-2)' }}
-                >
-                  <FiDownload size={13} strokeWidth={2} />
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0 mt-0.5">
+                  {cert.verify && (
+                    <a
+                      href={cert.verify}
+                      target="_blank"
+                      rel="noreferrer"
+                      title="Verify certificate"
+                      onClick={(e) => e.stopPropagation()}
+                      className="btn-press p-2 text-ink-3 hover:text-fire transition-colors duration-150"
+                      style={{ border: '1px solid var(--line-2)' }}
+                    >
+                      <FiCheckCircle size={13} strokeWidth={2} />
+                    </a>
+                  )}
+                  {cert.file && (
+                    <button
+                      onClick={(e) => { e.stopPropagation(); forceDl(cert.file, cert.filename); }}
+                      title="Download PDF"
+                      className="btn-press p-2 text-ink-3 hover:text-white hover:bg-fire transition-colors duration-150"
+                      style={{ border: '1px solid var(--line-2)' }}
+                    >
+                      <FiDownload size={13} strokeWidth={2} />
+                    </button>
+                  )}
+                </div>
               </div>
             </motion.div>
           ))}

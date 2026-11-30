@@ -70,14 +70,14 @@ export default function Hero() {
               className="font-display font-semibold text-ink uppercase tracking-wide leading-snug"
               style={{ fontSize: 'clamp(1rem, 1.5vw, 1.25rem)' }}
             >
-              BSIT Student<br />Network &amp; Web Developer
+              Information Technology<br />Network &amp; Web Developer
             </p>
           </div>
 
           {/* Description */}
           <div>
             <p className="text-ink-2 text-[14px] leading-relaxed max-w-sm">
-              Aspiring network engineer passionate about infrastructure, systems, and modern web technologies. Building the bridge between robust backends and elegant interfaces.
+              I work across networks, Linux systems, and web applications. From configuring network infrastructure to developing full-stack platforms, I enjoy working on the technical side of things and figuring out how everything fits together.
             </p>
           </div>
 

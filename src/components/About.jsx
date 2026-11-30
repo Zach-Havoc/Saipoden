@@ -34,10 +34,13 @@ export default function About() {
                   I'm <strong className="text-ink font-semibold">Saipoden</strong>, a fourth-year Bachelor of Science in Information Technology student majoring in Network Technology at Batangas State University, and a PhilNITS IT Passport Examination passer.
                 </p>
                 <p>
-                  My experience spans network configuration and troubleshooting, Linux and Windows environments, network analysis, and full-stack application development. I led SportAxis — a production web and mobile platform built to support live intramural game operations.
+                  My work covers different areas of IT, including network configuration, Linux administration, system troubleshooting, and web development. I've worked with technologies such as Laravel, React, MySQL, Cisco networking tools, and Linux.
                 </p>
                 <p>
-                  Whether I'm configuring VLANs, administering a Linux server, or shipping a React application — the goal is always to build systems that are reliable, secure, and maintainable.
+                  One of my biggest projects is SportAxis, a web and mobile platform I helped build and lead. It's now running in production and being used to manage actual university intramural games.
+                </p>
+                <p>
+                  I spend much of my time building projects, working in labs, testing configurations, and learning technologies beyond the classroom.
                 </p>
               </div>
             </div>

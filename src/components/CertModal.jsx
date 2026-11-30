@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FiX, FiDownload, FiExternalLink } from 'react-icons/fi';
+import { FiX, FiDownload, FiExternalLink, FiCheckCircle } from 'react-icons/fi';
 
 async function forceDl(url, filename) {
   try {
@@ -60,25 +60,32 @@ export default function CertModal({ cert, onClose }) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => forceDl(cert.file, cert.filename)}
-              className="btn-press flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide px-4 py-2 text-ink-2 hover:text-white hover:bg-fire transition-colors duration-150"
-              style={{ border: '1px solid var(--line-2)' }}
-            >
-              <FiDownload size={12} strokeWidth={2} />
-              <span className="hidden sm:inline">Download</span>
-            </button>
+            {cert.verify && (
+              <a
+                href={cert.verify}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-press flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide px-4 py-2 text-ink-2 hover:text-white hover:bg-fire transition-colors duration-150"
+                style={{ border: '1px solid var(--line-2)' }}
+                onClick={(e) => e.stopPropagation()}
+                title="Verify certificate"
+              >
+                <FiCheckCircle size={12} strokeWidth={2} />
+                <span className="hidden sm:inline">Verify</span>
+              </a>
+            )}
 
-            <a
-              href={cert.file}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-press p-2 text-ink-3 hover:text-ink transition-colors duration-150"
-              title="Open PDF in new tab"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <FiExternalLink size={15} strokeWidth={1.75} />
-            </a>
+            {cert.file && (
+              <button
+                onClick={() => forceDl(cert.file, cert.filename)}
+                className="btn-press flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide px-4 py-2 text-ink-2 hover:text-white hover:bg-fire transition-colors duration-150"
+                style={{ border: '1px solid var(--line-2)' }}
+              >
+                <FiDownload size={12} strokeWidth={2} />
+                <span className="hidden sm:inline">Download</span>
+              </button>
+            )}
+
 
             <button
               onClick={onClose}
